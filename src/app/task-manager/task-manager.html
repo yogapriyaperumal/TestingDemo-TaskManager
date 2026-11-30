@@ -1,0 +1,25 @@
+<h2>My Task Manager</h2>
+
+<input #taskInput placeholder="Enter task name">
+
+<button (click)="addTask(taskInput.value); taskInput.value=''">
+  Add Task
+</button>
+
+<h3>Total Tasks: {{ getTaskCount() }}</h3>
+
+<ul>
+  @for (task of tasks; track task.id) {
+    <li>
+      {{ task.name }}
+
+      <button (click)="completeTask(task.id)">
+        {{ task.completed ? 'Undo' : 'Complete' }}
+      </button>
+
+      <button (click)="deleteTask(task.id)">
+        Delete
+      </button>
+    </li>
+  }
+</ul>
